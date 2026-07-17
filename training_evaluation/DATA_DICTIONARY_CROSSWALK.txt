@@ -1,0 +1,120 @@
+================================================================================
+SMARTEATS — DATA DICTIONARY CROSSWALK (INVENTORY → SQLITE → EXPORTS)
+================================================================================
+Sources:
+  - recommendation_data_inventory.txt (project root)
+  - SQLAlchemy models: backend/app/models/*.py
+  - Export script: backend/scripts/export_ml_datasets.py
+  - Offline ranking CLI: backend/scripts/evaluate_ranking_metrics.py
+
+Export bundle (one folder per run):
+  training_evaluation/snapshots/<UTC_timestamp>/
+
+Core thesis-facing files
+  - users.csv              — Section 1 (User); password_hash OMITTED
+  - user_preferences.csv   — Section 1 (User Preference)
+  - menu_items.csv         — Section 2 (Menu Item)
+  - categories.csv         — Section 2 (Category)
+  - interactions_ml.csv    — Sections 3–4 aggregated for collaborative filtering
+                             Columns: user_id, menu_item_id, interaction_score
+                             Built by app.ml.feature_builder.build_interaction_matrix()
+  - interactions_events.csv — Long format (Module B): user_id, menu_item_id, signal, weight
+                             From collect_interaction_events(); one row per raw signal instance.
+  - orders.csv             — Section 4 (Order)
+  - order_items.csv        — Section 4 (Order Item)
+  - cart_items.csv         — Section 4 (Cart Item)
+  - user_activities.csv    — Section 3 (raw behavioral events)
+  - reviews.csv            — Section 7 (Review)
+  - recommendations.csv    — Section 6 (Recommendation logs)
+  - chat_sessions.csv      — Section 5 (Chat Session)
+  - chat_messages.csv      — Section 5 (Chat Message)
+  - manifest.json          — Row counts, file list, optional git revision
+
+================================================================================
+SECTION 1 — USER & USER_PREFERENCE
+================================================================================
+Inventory doc          SQL table            Export file           Notes
+---------------------  -------------------  --------------------  ------------------
+User model             users                users.csv             Excludes password_hash
+UserPreference model   user_preferences     user_preferences.csv 1:1 with user_id
+
+================================================================================
+SECTION 2 — MENU / CATEGORY
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+MenuItem               menu_items           menu_items.csv
+Category               categories           categories.csv
+
+================================================================================
+SECTION 3 — BEHAVIORAL (USER_ACTIVITY)
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+UserActivity           user_activities      user_activities.csv
+
+activity_type values used in feature_builder for interactions_ml weights:
+  add_to_cart, item_view, recommendation_click, recommendation_order
+(delivered_order signal comes from orders + order_items, not user_activities.)
+
+Search: activity_type 'search' is logged without menu_item target_id (API logs query only),
+so it is NOT included in interactions_ml / interactions_events matrix rows.
+
+Training default (Module B): only active role='customer' users are included in interaction
+signals. Admins and inactive accounts are excluded. Pass only_active_customers=False to
+build_interaction_matrix() for legacy parity with pre–Week 2 behavior.
+
+================================================================================
+SECTION 4 — TRANSACTIONS
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+Order                  orders               orders.csv
+OrderItem              order_items          order_items.csv
+CartItem               cart_items           cart_items.csv
+
+================================================================================
+SECTION 5 — CHAT
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+ChatSession            chat_sessions        chat_sessions.csv
+ChatMessage            chat_messages        chat_messages.csv
+
+================================================================================
+SECTION 6 — RECOMMENDATION LOGS
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+Recommendation         recommendations      recommendations.csv
+
+================================================================================
+SECTION 7 — REVIEWS
+================================================================================
+Inventory doc          SQL table            Export file
+---------------------  -------------------  --------------------
+Review                 reviews              reviews.csv
+
+================================================================================
+DERIVED: interactions_events.csv + interactions_ml.csv
+================================================================================
+interactions_events.csv — long format before aggregation (export + collect_interaction_events).
+
+interactions_ml.csv — aggregated matrix for Surprise training:
+  Default aggregate='sum': repeated item_view etc. stack (same as historical behavior).
+  aggregate='max': per (user, item, signal) cap at one weight, then sum across signals
+  (see aggregate_interaction_events in feature_builder.py).
+
+Signal weights:
+
+  delivered_order       5.0   (from delivered orders → order_items)
+  add_to_cart           3.0   (user_activities)
+  item_view             1.0   (user_activities)
+  recommendation_click  3.0   (user_activities)
+  recommendation_order  10.0 (user_activities)
+
+Unit tests: backend/tests/test_feature_builder.py
+
+================================================================================
+END OF DATA_DICTIONARY_CROSSWALK.txt
+================================================================================

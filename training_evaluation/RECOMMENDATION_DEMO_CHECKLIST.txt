@@ -1,0 +1,33 @@
+================================================================================
+SMARTEATS — RECOMMENDATION FUNNEL DEMO CHECKLIST (MODULE E)
+================================================================================
+Use this for supervisor demos and thesis “online evaluation” narrative.
+
+1) IMPRESSION (was_shown)
+   - Log in as a customer.
+   - Call GET /api/recommend/personalised (or open Home where recommendations load).
+   - Confirm rows exist in table `recommendations` for that user_id.
+   - In DB or admin UI: was_shown should become true after fetch
+     (see recommendation_service.get_cached_recommendations).
+
+2) CLICK (was_clicked + activity)
+   - From UI, open a recommended item or POST /api/recommend/click with menu_item_id.
+   - Row: recommendations.was_clicked = true for matching (user_id, menu_item_id).
+   - user_activities should include activity_type = recommendation_click.
+
+3) ORDER (was_ordered) — optional if wired
+   - If checkout attributes an order line to a recommendation, set was_ordered.
+   - Current codebase may not auto-set was_ordered; note as gap if unset.
+
+4) ADMIN METRICS
+   - Admin → Recommendations: model status, RMSE/MAE, CTR, rec rows, activity count
+     (GET /api/admin/recommendations/status).
+   - Retrain: POST /api/admin/recommendations/retrain (requires min training data).
+
+5) OFFLINE METRICS (MODULE D)
+   - Run: python scripts/evaluate_ranking_metrics.py (from backend/)
+   - Or notebook: training_evaluation/04_offline_evaluation_ranking_metrics.ipynb
+
+================================================================================
+END OF RECOMMENDATION_DEMO_CHECKLIST.txt
+================================================================================

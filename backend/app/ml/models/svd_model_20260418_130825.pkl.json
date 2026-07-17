@@ -1,0 +1,24 @@
+{
+  "model_version": "1.0.0",
+  "training_timestamp": "20260418_130825",
+  "library": "scikit-surprise",
+  "rmse": 2.501483624869204,
+  "mae": 1.6452512422695733,
+  "num_users": 10,
+  "num_items": 100,
+  "num_interactions": 371,
+  "n_factors": 50,
+  "n_epochs": 20,
+  "lr_all": 0.005,
+  "reg_all": 0.02,
+  "test_size": 0.2,
+  "interaction_aggregate": "sum",
+  "only_active_customers": true,
+  "min_thresholds_used": {
+    "unique_users": 10,
+    "unique_items": 10,
+    "total_interactions": 50
+  },
+  "git_revision": null,
+  "filename": "svd_model_20260418_130825.pkl"
+}

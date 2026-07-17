@@ -1,0 +1,2 @@
+# Large trained weights (regenerate via train_model or scripts/train_recommendation_model.py)
+*.pkl

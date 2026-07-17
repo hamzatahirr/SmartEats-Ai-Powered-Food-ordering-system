@@ -1,0 +1,27 @@
+================================================================================
+SMARTEATS — KNOWN GAPS & LIMITATIONS (THESIS / DEFENSE)
+================================================================================
+
+A/B testing
+  - No randomized policy buckets or significance tests in-app (thesis future work).
+
+Offline evaluation
+  - Aggregated interaction matrix has no per-pair timestamp; Week 4 protocol uses
+    per-user random holdout, not strict time-based split (see offline_eval.py).
+  - Ranking metrics assume test positives are uniformly relevant (binary relevance).
+
+Search signal
+  - `search` user activities omit menu_item target_id; they are excluded from the
+    interaction matrix (see feature_builder / DATA_DICTIONARY_CROSSWALK.txt).
+
+Cold-start vs collaborative segments
+  - Offline segments use delivered-order counts; matrix rows can still include
+    views/carts for cold users.
+
+Recommendation score scale
+  - SVD predictions are clipped to 0–100 when persisting Recommendation rows
+    (DB constraint); raw scores in notebooks may differ.
+
+================================================================================
+END OF KNOWN_GAPS_AND_LIMITATIONS.txt
+================================================================================

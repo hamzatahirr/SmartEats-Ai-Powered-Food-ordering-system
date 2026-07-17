@@ -1,0 +1,8 @@
+{
+  "short_name": "SmartEats",
+  "name": "SmartEats - AI-Powered Food Ordering",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0D1B2A",
+  "background_color": "#F4F7FC"
+}
