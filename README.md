@@ -705,27 +705,27 @@ This comprehensive README provides complete documentation for the SmartEats proj
 
 1. LandingPage with AI Assistant:
 
-<img src="images/image1.png" width="45%">
+<img src="images/image3.png" width="45%">
 
 2. DashBoard Overview Page:
 
-<img src="images/image2.png" width="45%">
+<img src="images/image1.png" width="45%">
 
 3. Menu Analytics Page:
 
-<img src="images/image3.png" width="45%">
+<img src="images/image9.png" width="45%">
 
 4. User Management Page:
 
-<img src="images/image4.png" width="45%">
+<img src="images/image10.png" width="45%">
 
 5. Order Management Page
 
-<img src="images/image5.png" width="45%">
+<img src="images/image2.png" width="45%">
 
 6. Menu Editing Page:
 
-<img src="images/image6.png" width="45%">
+<img src="images/image5.png" width="45%">
 
 7. Profile Page:
 
@@ -733,15 +733,15 @@ This comprehensive README provides complete documentation for the SmartEats proj
 
 8. StartUp Page:
 
-<img src="images/image8.png" width="45%">
+<img src="images/image6.png" width="45%">
 
 9. Order Page:
 
-<img src="images/image9.png" width="45%">
+<img src="images/image8.png" width="45%">
 
 10. Product view Page:
 
-<img src="images/image10.png" width="45%">
+<img src="images/image4.png" width="45%">
 
 
 
